@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eva 3 - Registro de Usuario</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">Eva 3</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="formulario.html">Formulario</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h2>Registro de Usuario</h2>
+  <form id="formUsuario" class="mt-3" novalidate>
+    <div class="mb-3">
+      <label for="txtNombre" class="form-label">Nombre</label>
+      <input type="text" class="form-control" id="txtNombre">
+      <div class="invalid-feedback">El nombre es obligatorio.</div>
+    </div>
+    <div class="mb-3">
+      <label for="txtUsuario" class="form-label">Usuario</label>
+      <input type="text" class="form-control" id="txtUsuario">
+      <div class="invalid-feedback">El usuario es obligatorio.</div>
+    </div>
+    <div class="mb-3">
+      <label for="txtFecha" class="form-label">Fecha Ingreso</label>
+      <input type="date" class="form-control" id="txtFecha">
+      <div class="invalid-feedback">La fecha de ingreso es obligatoria.</div>
+    </div>
+    <div class="mb-3">
+      <label for="txtEmail" class="form-label">Email</label>
+      <input type="email" class="form-control" id="txtEmail">
+      <div class="invalid-feedback">Ingrese un email válido.</div>
+    </div>
+    <div class="mb-3">
+      <label for="txtWeb" class="form-label">Sitio Web</label>
+      <input type="url" class="form-control" id="txtWeb">
+    </div>
+    <button type="button" id="btnEnviar" class="btn btn-primary">Enviar</button>
+    <button type="button" id="btnCancelar" class="btn btn-secondary">Cancelar</button>
+  </form>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+$(document).ready(function () {
+
+  function validarFormulario() {
+    let errores = 0;
+    const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if ($('#txtNombre').val().trim() === '') {
+      $('#txtNombre').addClass('is-invalid');
+      errores++;
+    } else {
+      $('#txtNombre').removeClass('is-invalid');
+    }
+
+    if ($('#txtUsuario').val().trim() === '') {
+      $('#txtUsuario').addClass('is-invalid');
+      errores++;
+    } else {
+      $('#txtUsuario').removeClass('is-invalid');
+    }
+
+    if ($('#txtFecha').val().trim() === '') {
+      $('#txtFecha').addClass('is-invalid');
+      errores++;
+    } else {
+      $('#txtFecha').removeClass('is-invalid');
+    }
+
+    const email = $('#txtEmail').val().trim();
+    if (email === '' || !regexEmail.test(email)) {
+      $('#txtEmail').addClass('is-invalid');
+      errores++;
+    } else {
+      $('#txtEmail').removeClass('is-invalid');
+    }
+
+    return errores === 0;
+  }
+
+  function limpiarFormulario() {
+    $('#formUsuario')[0].reset();
+    $('#formUsuario input').removeClass('is-invalid');
+  }
+
+  $('#btnEnviar').on('click', function () {
+    if (validarFormulario()) {
+      let nuevoUsuario = {
+        nombre: $('#txtNombre').val().trim(),
+        usuario: $('#txtUsuario').val().trim(),
+        fechaIngreso: $('#txtFecha').val().trim(),
+        email: $('#txtEmail').val().trim(),
+        web: $('#txtWeb').val().trim()
+      };
+
+      alert('Usuario registrado correctamente.');
+      limpiarFormulario();
+      window.location.href = 'index.html';
+    }
+  });
+
+  $('#btnCancelar').on('click', function () {
+    limpiarFormulario();
+  });
+
+});
+</script>
+</body>
+</html>
